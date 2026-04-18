@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Image Hub</title>
+    <link rel="stylesheet" href="struct.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="glass-container">
+        <div id="topSection" class="top-ui">
+            <header class="nav-header">
+                <div class="nav-group-main">
+                    <button id="homeNavBtn" class="secondary" aria-label="Go to Home Page">🏠 Home Page</button>
+                    <button id="refineSearchBtn" class="secondary" aria-label="Refine Current Search">🔍 Edit Search</button>
+                    <button id="historyBtn" class="secondary" aria-label="View Search History">🕒 History</button>
+                </div>
+            </header>
+            
+            <h1>Online Image Gallery</h1>
+            
+            <div class="search-section" id="searchSection">
+                <div class="search-inputs">
+                    <select id="categorySelect">
+                        <option value="">All Categories</option>
+                        <option value="nature">Nature 🌿</option>
+                        <option value="agriculture">Agriculture 🌾</option>
+                        <option value="technology">Technology 💻</option>
+                        <option value="architecture">Architecture 🏢</option>
+                        <option value="animals">Animals 🦁</option>
+                        <option value="fantasy">Fantasy ✨</option>
+                        <option value="space">Space 🚀</option>
+                    </select>
+                    <div class="search-bar-unified">
+                        <input type="text" id="searchInput" placeholder="Search keywords...">
+                        <button id="searchBtn" class="search-btn">🔍 Search</button>
+                    </div>
+                </div>
+                
+                <div class="tag-modules" id="tagModules">
+                    <!-- Related tags will go here -->
+                </div>
+            </div>
+            
+            <div class="actions" id="urlActions">
+                <div class="url-bar-unified">
+                    <input type="text" id="imgUrl" placeholder="Or enter online image URL..." aria-label="Image URL Input">
+                    <button id="loadBtn" class="load-btn">Load URL</button>
+                </div>
+                <button id="downloadBtn" class="secondary">Download</button>
+            </div>
+        </div>
+
+        <div class="gallery-controls">
+            <div id="searchResultsInfo"></div>
+        </div>
+        
+        <div class="image-gallery" id="imageGallery">
+            <div class="placeholder-text">🔍 Search and Generate your Images list here!</div>
+        </div>
+    </div>
+    <div id="imageModal" class="modal-overlay">
+        <div class="modal-content glass-container">
+            <span class="close-btn">&times;</span>
+            <div class="modal-layout">
+                <div class="modal-image-preview">
+                    <img id="modalImg" src="" alt="Preview">
+                </div>
+                <div class="modal-details">
+                    <h2 id="modalName">Image Details</h2>
+                    <div class="detail-row" style="align-items: center;">
+                        <span>Format:</span> 
+                        <select id="modalFormatSelect" class="modal-select-luxury">
+                            <option value="jpg">JPG</option>
+                            <option value="jpeg">JPEG</option>
+                            <option value="png">PNG</option>
+                        </select>
+                    </div>
+                    <div class="detail-row" style="align-items: center;">
+                        <span>Quality (Res):</span> 
+                        <select id="modalQualitySelect" class="modal-select-luxury">
+                            <option value="medium">HD (Medium)</option>
+                            <option value="high">4K (Original)</option>
+                            <option value="low">SD (Low)</option>
+                        </select>
+                    </div>
+                    <div class="detail-row"><span>File Size:</span> <strong id="modalSize">...</strong></div>
+                    
+                    <button id="modalDownloadBtn" style="width: 100%; margin-top: 1.5rem; margin-bottom: 0.5rem;">⬇️ Download Image</button>
+                    <button id="modalMoreBtn" class="secondary" style="width: 100%;">🔄 Find More Like This</button>
+                    
+                    <div id="miniGalleryContainer" style="display: none; margin-top: 1.2rem;">
+                        <span style="font-size: 0.9rem; color: var(--accent-secondary); display: block; margin-bottom: 8px;">More images like this:</span>
+                        <div id="miniGallery" class="mini-gallery">
+                            <!-- Tiny images injected here -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div id="confirmModal" class="modal-overlay" style="z-index: 2000;">
+        <div class="modal-content glass-container" style="max-width: 400px; text-align: center;">
+            <h3 style="color: var(--accent-secondary); margin-top: 0;">⚠️ Clear History</h3>
+            <p style="margin-bottom: 20px;">Are you sure you want to permanently wipe all search and download activity logs? This cannot be undone.</p>
+            <div style="display: flex; gap: 15px; justify-content: center;">
+                <button id="cancelClearBtn" class="secondary" style="padding: 10px 20px; border-radius: 8px;">Cancel</button>
+                <button id="confirmClearBtn" style="background: rgba(255,42,122,0.8); border: 1px solid #ff2a7a; color: #fff; padding: 10px 20px; border-radius: 8px; cursor: pointer; font-weight: bold; font-family: 'Outfit', sans-serif;">Yes, Clear It</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="logsModal" class="modal-overlay">
+        <div class="modal-content glass-container" style="max-width: 800px; padding: 2rem;">
+            <span class="close-btn" id="closeLogsBtn">&times;</span>
+            <div class="sidebar-header" style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 25px; border-bottom: 1px solid var(--card-border); padding-bottom: 15px;">
+                <div style="display: flex; align-items: center; gap: 12px;">
+                    <span style="font-size: 1.8rem;">🕒</span>
+                    <div>
+                        <h2 style="color: var(--accent-secondary); margin: 0; font-size: 1.5rem;">Activity History</h2>
+                        <p style="margin: 4px 0 0; font-size: 0.85rem; color: var(--text-sub);">Review your recent searches and downloads</p>
+                    </div>
+                </div>
+                <button id="clearLogsBtn" class="secondary" style="background: rgba(255,42,122,0.1); border-color: var(--accent-primary); color: var(--accent-primary); padding: 8px 18px; border-radius: 12px; font-weight: 600; display: flex; align-items: center; gap: 8px;">
+                    🗑️ Clear All
+                </button>
+            </div>
+            <div id="logsContainer" class="history-scroll-area">
+                <div class="placeholder-text">🔍 Loading your activity logs...</div>
+            </div>
+        </div>
+    </div>
+
+    <div id="toastContainer" class="toast-container"></div>
+    <script src="pro.js"></script>
+</body>
+</html>
